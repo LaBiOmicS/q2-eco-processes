@@ -24,7 +24,7 @@ source:
 {% else %}
   url: https://github.com/LaBiOmicS/q2-eco-processes/archive/refs/tags/{{ version }}.tar.gz
   # curl -sL <url> | sha256sum
-  sha256: 3aa5fcf72442b358c4e6a1fb8c99bf504ce6abdc3e4fb9e099b4c7373edca416
+  sha256: 3f38092b33d5a8a9c0a2ad6a622326afdd4106bea79f0339b157b9d367894050
 {% endif %}
 
 build:
