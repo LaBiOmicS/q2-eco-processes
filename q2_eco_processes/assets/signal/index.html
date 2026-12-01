@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}q2-eco-processes: {{ title }}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-12">
+  <h1>{{ title }}</h1>
+  <p>
+    Mantel correlogram between phylogenetic distance classes and differences in the
+    abundance-weighted optimum of <code>{{ column|e }}</code>, for the {{ n_features }} most
+    abundant features across {{ n_samples }} samples ({{ permutations }} permutations,
+    Holm-corrected p-values).
+  </p>
+  {% if short_r is not none %}
+  <div class="alert {% if short_p < 0.05 and short_r > 0 %}alert-success{% else %}alert-warning{% endif %}">
+    Shortest distance class: Mantel r = {{ '%.3f'|format(short_r) }}, Holm-adjusted p = {{ '%.3g'|format(short_p) }}.
+    {% if short_p < 0.05 and short_r > 0 %}
+    Closely related features have more similar optima for this variable than expected, consistent with
+    the phylogenetic signal assumed by &beta;NTI. This supports, but does not prove, that &beta;NTI
+    reflects selection related to this variable.
+    {% else %}
+    No significant phylogenetic signal at short distances for this variable. That does not rule out signal
+    for other, unmeasured niche axes, but interpret &beta;NTI-based selection with caution.
+    {% endif %}
+  </div>
+  {% endif %}
+  <img class="img-responsive" src="{{ figure }}" alt="Mantel correlogram">
+  <p>Positive r: features in that phylogenetic distance class have more similar niche optima than an average pair.
+     Only classes below half the maximum distance and with at least 30 pairs are tested.</p>
+  <div class="table-responsive">{{ table|safe }}</div>
+  <p>Downloads: <a href="mantel-correlogram.tsv">mantel-correlogram.tsv</a> &middot;
+     <a href="niche-optima.tsv">niche-optima.tsv</a></p>
+</div></div>
+{% endblock %}

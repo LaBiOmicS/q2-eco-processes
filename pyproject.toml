@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "q2-eco-processes"
+dynamic = ["version"]
+description = "QIIME 2 plugin to quantify community assembly processes (betaNTI / RCbray, NST)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "LaBiOmicS", email = "labiomics@bioinformatica.com.br" }
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics"
+]
+# qiime2, q2-types, q2templates and scikit-bio are distributed through the
+# QIIME 2 conda channel and are not declared here: QIIME 2 2024.10 checks
+# the declared requirements when it loads a plugin, and scikit-bio's
+# hdmedians requires a Cython distribution that the amplicon 2024.10
+# environment does not provide.
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=1.5",
+    "biom-format>=2.1.10",
+    "matplotlib>=3.6",
+    "threadpoolctl>=3"
+]
+
+[project.urls]
+Homepage = "https://labiomics.github.io/q2-eco-processes/"
+Repository = "https://github.com/LaBiOmicS/q2-eco-processes"
+
+[project.entry-points."qiime2.plugins"]
+"q2-eco-processes" = "q2_eco_processes.plugin_setup:plugin"
+
+[tool.setuptools.dynamic]
+version = { attr = "q2_eco_processes._version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["q2_eco_processes*"]
+
+[tool.setuptools.package-data]
+q2_eco_processes = [
+    "citations.bib",
+    "assets/*/*.html"
+]
+
+[tool.flake8]
+max-line-length = 99
+exclude = [".git", "__pycache__", "build", "dist", "*.egg-info",
+           "validation", "paper", "site"]
+
+[tool.pytest.ini_options]
+testpaths = ["q2_eco_processes/tests"]
+
+[tool.coverage.run]
+source = ["q2_eco_processes"]
+omit = ["q2_eco_processes/tests/*"]

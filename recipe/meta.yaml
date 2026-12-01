@@ -1,0 +1,82 @@
+# conda recipe for q2-eco-processes (conda-build / bioconda format).
+#
+# qiime2, q2-types and q2templates are only published on the QIIME 2
+# channel (https://packages.qiime2.org), not on conda-forge or bioconda, so
+# this recipe cannot be accepted by either today. Build it for an own
+# channel:
+#
+#   conda build recipe \
+#     -c https://packages.qiime2.org/qiime2/2026.10/qiime2/released \
+#     -c conda-forge -c bioconda
+#   anaconda upload --user labiomics <path to the .conda file>
+#
+# Set Q2P_LOCAL_SOURCE=1 to build from this checkout instead of the tag.
+{% set name = "q2-eco-processes" %}
+{% set version = "2026.12.1" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+{% if environ.get("Q2P_LOCAL_SOURCE") %}
+  path: ..
+{% else %}
+  url: https://github.com/LaBiOmicS/q2-eco-processes/archive/refs/tags/{{ version }}.tar.gz
+  # curl -sL <url> | sha256sum
+  sha256: 3aa5fcf72442b358c4e6a1fb8c99bf504ce6abdc3e4fb9e099b4c7373edca416
+{% endif %}
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  run_exports: []
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=64
+  run:
+    - python >=3.10
+    - qiime2 >=2024.10
+    - q2-types >=2024.10
+    - q2templates >=2024.10
+    - numpy
+    - scipy
+    - pandas
+    - biom-format
+    - scikit-bio
+    - matplotlib-base
+    - threadpoolctl
+
+test:
+  requires:
+    - pytest
+    - q2cli
+  imports:
+    - q2_eco_processes
+    - q2_eco_processes.plugin_setup
+  commands:
+    - qiime dev refresh-cache
+    - qiime eco-processes --help
+    - pytest -q --pyargs q2_eco_processes
+
+about:
+  home: https://github.com/LaBiOmicS/q2-eco-processes
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: QIIME 2 plugin to quantify community assembly processes (betaNTI / RCbray, NST).
+  description: |
+    Quantifies the relative influence of selection, dispersal and drift on
+    microbial community assembly with the betaNTI / RCbray null-model
+    framework of Stegen et al. (2012, 2013, 2015) and the normalized
+    stochasticity ratio (NST) of Ning et al. (2019).
+  doc_url: https://labiomics.github.io/q2-eco-processes/
+  dev_url: https://github.com/LaBiOmicS/q2-eco-processes
+
+extra:
+  recipe-maintainers:
+    - TODO-AUTHOR  # GitHub handle

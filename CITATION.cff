@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use q2-eco-processes in your research, please cite it as below, together with the papers that define the betaNTI / RCbray framework and NST (see README.md, Citations)."
+title: "q2-eco-processes: a QIIME 2 plugin to quantify community assembly processes (betaNTI / RCbray, NST)"
+version: 2026.12.1
+date-released: 2026-12-01
+url: "https://labiomics.github.io/q2-eco-processes/"
+repository-code: "https://github.com/LaBiOmicS/q2-eco-processes"
+license: MIT
+type: software
+authors:
+  - name: "LaBiOmicS — Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes"
+    website: "https://github.com/LaBiOmicS"
+# TODO-AUTHOR: add the Zenodo concept DOI after the first deposit
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.[TODO]"
+keywords:
+  - qiime2
+  - microbiome
+  - community-assembly
+  - null-models
+  - betaNTI
+  - stochasticity
+  - 16S-rRNA-amplicon
+  - bioinformatics

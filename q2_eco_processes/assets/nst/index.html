@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}q2-eco-processes: {{ title }}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-12">
+  <h1>{{ title }}</h1>
+  <p>
+    {{ n_samples }} samples. Dissimilarity: {{ metric_label }}.
+    Null model: PF (feature occurrence proportional to observed frequency, sample richness fixed{% if weighted %},
+    reads assigned in proportion to regional abundance{% endif %}), {{ iterations }} randomisations,
+    regional pool = every sample in the table.
+    {% if column %}Groups from metadata column <code>{{ column|e }}</code>; each group uses its
+    <strong>within-group pairs</strong>.{% endif %}
+  </p>
+  {% for n in notes %}<div class="alert alert-warning">{{ n|e }}</div>{% endfor %}
+
+  <h2>Stochasticity per group</h2>
+  <div class="table-responsive">{{ group_table|safe }}</div>
+  <p>
+    Downloads:
+    <a href="nst-groups.tsv">nst-groups.tsv</a> &middot;
+    <a href="nst-pairs.tsv">nst-pairs.tsv</a> (within-group pairs: observed and null-mean dissimilarity, ST, NST, MST)
+  </p>
+  <img class="img-responsive" src="{{ figure }}" alt="NST per group">
+
+  <h2>How to read this</h2>
+  <ul>
+    <li><strong>NST</strong> (normalized stochasticity ratio, Ning et al. 2019) ranges from 0 to 1.
+      The authors use 0.5 as the boundary: NST &gt; 0.5 means assembly is more stochastic than
+      deterministic, NST &lt; 0.5 more deterministic.</li>
+    <li><strong>ST</strong> is the un-normalised stochasticity ratio and <strong>MST</strong> the
+      modified stochasticity ratio, reported by the NST R package for comparison.</li>
+  </ul>
+  <p class="text-muted">
+    These are point estimates. The NST R package (<code>nst.boot</code>) adds bootstrap confidence
+    intervals and tests between groups; they are not implemented here. Groups with fewer than 6
+    samples give unstable values (Ning et al. 2019). NST depends on the dissimilarity index and the
+    null model, so compare values only across analyses that use the same settings.
+  </p>
+</div></div>
+{% endblock %}

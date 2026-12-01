@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}q2-eco-processes: {{ title }}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-12">
+  <h1>{{ title }}</h1>
+  <p>
+    {{ n_samples }} samples, {{ n_pairs }} pairwise comparisons.
+    {% if column %}Groups from metadata column <code>{{ column|e }}</code>; group rows use
+    <strong>within-group pairs only</strong>.{% endif %}
+    Thresholds: |&beta;NTI| &gt; {{ bnti_threshold }}, |RC<sub>bray</sub>| &gt; {{ rc_threshold }}.
+  </p>
+  {% for n in notes %}<div class="alert alert-warning">{{ n|e }}</div>{% endfor %}
+
+  <h2>Fraction of pairs per process</h2>
+  <div class="table-responsive">{{ summary_table|safe }}</div>
+  <p>
+    Downloads:
+    <a href="process-summary.tsv">process-summary.tsv</a> &middot;
+    <a href="pairwise-processes.tsv">pairwise-processes.tsv</a> (every pair, with &beta;NTI, RC<sub>bray</sub> and process)
+  </p>
+  <img class="img-responsive" src="{{ figures.fractions }}" alt="Stacked bar chart of process fractions per group">
+
+  <h2>&beta;NTI vs RC<sub>bray</sub> for every pair</h2>
+  {% if scatter_subsampled %}<p><em>Random subsample of {{ max_points }} pairs shown; the TSV contains all of them.</em></p>{% endif %}
+  <img class="img-responsive" src="{{ figures.scatter }}" alt="Scatter of betaNTI against RCbray">
+
+  {% if figures.bnti %}
+  <h2>&beta;NTI distribution</h2>
+  <img class="img-responsive" src="{{ figures.bnti }}" alt="betaNTI boxplots">
+  {% endif %}
+
+  <h2>How to read this</h2>
+  <ul>
+    <li><strong>Homogeneous selection</strong>: &beta;NTI &lt; &minus;{{ bnti_threshold }} (phylogenetic turnover lower than expected).</li>
+    <li><strong>Variable selection</strong>: &beta;NTI &gt; +{{ bnti_threshold }} (phylogenetic turnover higher than expected).</li>
+    <li><strong>Dispersal limitation</strong>: |&beta;NTI| &le; {{ bnti_threshold }} and RC<sub>bray</sub> &gt; +{{ rc_threshold }} (more compositional turnover than expected).</li>
+    <li><strong>Homogenizing dispersal</strong>: |&beta;NTI| &le; {{ bnti_threshold }} and RC<sub>bray</sub> &lt; &minus;{{ rc_threshold }} (less turnover than expected).</li>
+    <li><strong>Drift (undominated)</strong>: none of the above. This bin is a residual: it also collects weak selection, weak dispersal and combinations of processes (Stegen et al. 2015).</li>
+  </ul>
+  <p class="text-muted">
+    Fractions are counts of non-independent pairwise comparisons, so they are descriptive; do not
+    apply tests that assume independent pairs to them. Inference of selection from &beta;NTI assumes
+    phylogenetic signal in habitat preferences over short phylogenetic distances; check it with
+    <code>qiime eco-processes phylogenetic-signal</code>.
+  </p>
+</div></div>
+{% endblock %}

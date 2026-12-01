@@ -1,0 +1,23 @@
+{
+  "title": "q2-eco-processes: a QIIME 2 plugin to quantify community assembly processes (betaNTI / RCbray, NST)",
+  "upload_type": "software",
+  "version": "2026.12.1",
+  "description": "<p>QIIME 2 plugin that quantifies the relative influence of selection, dispersal and drift on microbial community assembly with the &beta;NTI / RC<sub>bray</sub> null-model framework of Stegen et al. (2012, 2013, 2015) and the normalized stochasticity ratio (NST) of Ning et al. (2019). Validated against the R reference implementations (validation/RESULTS.md).</p>",
+  "creators": [
+    {
+      "name": "LaBiOmicS",
+      "affiliation": "Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["QIIME 2", "microbiome", "community assembly", "null models", "betaNTI", "Raup-Crick", "NST", "stochasticity"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/LaBiOmicS/q2-eco-processes", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.1038/ismej.2012.22", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1038/ismej.2013.93", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.3389/fmicb.2015.00370", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1890/ES10-00117.1", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1073/pnas.1904623116", "relation": "references", "scheme": "doi"}
+  ]
+}
